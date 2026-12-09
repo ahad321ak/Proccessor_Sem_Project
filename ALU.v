@@ -1,27 +1,28 @@
-module ALU(a, b, op_code, out);
-input [3:0] a, b;
-input [2:0] op_code;
-output [3:0] out;
+module ALU(rs, rt, op_code, rd);
+input [63:0] rs, rt;
+input [4:0] op_code;
+output [63:0] rd;
 
-reg [3:0]out;
+reg [63:0]rd;
 
 always @(op_code)
 begin
     if (op_code == 0)
-        out = a + b;
+        rd = rs + rt;
     else if(op_code == 1)
-        out = a - b;
+        rd = rs - rt;
     else if(op_code == 2)
-        out = a | b;
+        rd = rs >> rt;
     else if(op_code == 3)
-        out = a & b;
+        rd = rs << rt;
     else if(op_code == 4)
-        out = a >> b;
+        rd = rs | rt;
     else if(op_code == 5)
-        out = a << b;
+        rd = rs & rt;
+    else if(op_code == 8)
+        rd = rs[15:0] * rt[15:0];
     else
-        out = 0000;
-
+        rd = 0000;
 
 end
 endmodule
