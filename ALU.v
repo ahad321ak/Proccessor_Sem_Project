@@ -35,7 +35,7 @@ begin
         rd[15:0] = const;           //Load Immediate
     else if(op_code == 8)
     begin
-        TEMP = rs[15:0] * rt[15:0];   //Multiplication
+        TEMP = rs[15:0] * rt[15:0]; //Multiplication
         hi = TEMP[31:16];
         lo = TEMP[15:0];
     end
