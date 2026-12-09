@@ -1,0 +1,32 @@
+{
+    "version": "2.0.0",
+    "tasks": [
+        {
+            "label": "Simulate Verilog",
+            "type": "shell",
+            "command": "iverilog -o sim.vvp *.v && vvp sim.vvp",
+            "windows": {
+                "options": {
+                    "shell": {
+                        "executable": "powershell.exe",
+                        "args": ["-NoProfile", "-Command"]
+                    }
+                },
+                "command": "$files = @(Get-ChildItem -File -Filter *.v | Select-Object -ExpandProperty Name); if ($files.Count -eq 0) { Write-Error 'No .v files found in workspace folder.'; exit 1 }; iverilog -o sim.vvp $files; if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }; vvp sim.vvp; exit $LASTEXITCODE"
+            },
+            "options": {
+                "cwd": "${workspaceFolder}"
+            },
+            "group": {
+                "kind": "build",
+                "isDefault": true
+            },
+            "presentation": {
+                "reveal": "always",
+                "clear": true,
+                "panel": "shared"
+            },
+            "problemMatcher": []
+        }
+    ]
+}
