@@ -1,8 +1,10 @@
 module ALU(rs, rt, op_code, rd, shamt, const);
 input [63:0] rs, rt;
-input [9:0] const;
+input [8:0] const;
 input [4:0] op_code, shamt;
 output [63:0] rd;
+
+reg [31:0] TEMP;
 
 reg [63:0]rd;
 reg [15:0]hi;
@@ -13,32 +15,34 @@ wire [15:0]rs_low, rt_low;
 assign rs_low = rs[15:0];
 assign rt_low = rt[15:0];
 
-always @(op_code)
+always @(*)
 begin
     if (op_code == 0) 
         rd = rs_low + rt_low;       //Addition
     else if(op_code == 1)
         rd = rs_low - rt_low;       //Subtraction
     else if(op_code == 2)
-        rd = rs >> shamt;      //Shifting Right
+        rd = rs >> shamt;           //Shifting Right
     else if(op_code == 3)
-        rd = rs << shamt;      //Shifting Left
+        rd = rs << shamt;           //Shifting Left
     else if(op_code == 4)
-        rd = rs | rt;       //OR
+        rd = rs | rt;               //OR
     else if(op_code == 5)
-        rd = rs & rt;       //AND
+        rd = rs & rt;               //AND
     else if(op_code == 6)
-        rd = rs_low + const; 
+        rd = rs_low + const;        //Add Immediate
+    else if(op_code == 7)
+        rd[15:0] = const;           //Load Immediate
     else if(op_code == 8)
     begin
-        rd = rs[15:0] * rt[15:0];   //Multiplication
-        hi = rd[31:16];
-        lo = rd[15:0];
+        TEMP = rs[15:0] * rt[15:0];   //Multiplication
+        hi = TEMP[31:16];
+        lo = TEMP[15:0];
     end
     else if(op_code == 9)
-        rd = hi;               //mfhi
+        rd = hi;                    //mfhi
     else if(op_code == 10)
-        rd = lo;               //mflo
+        rd = lo;                    //mflo
     else
         rd = 0000;
 
