@@ -1,26 +1,44 @@
-module ALU(rs, rt, op_code, rd);
+module ALU(rs, rt, op_code, rd, shamt, const);
 input [63:0] rs, rt;
-input [4:0] op_code;
+input [9:0] const;
+input [4:0] op_code, shamt;
 output [63:0] rd;
 
 reg [63:0]rd;
+reg [15:0]hi;
+reg [15:0]lo;
+
+wire [15:0]rs_low, rt_low;
+
+assign rs_low = rs[15:0];
+assign rt_low = rt[15:0];
 
 always @(op_code)
 begin
-    if (op_code == 0)
-        rd = rs + rt;
+    if (op_code == 0) 
+        rd = rs_low + rt_low;       //Addition
     else if(op_code == 1)
-        rd = rs - rt;
+        rd = rs_low - rt_low;       //Subtraction
     else if(op_code == 2)
-        rd = rs >> rt;
+        rd = rs >> shamt;      //Shifting Right
     else if(op_code == 3)
-        rd = rs << rt;
+        rd = rs << shamt;      //Shifting Left
     else if(op_code == 4)
-        rd = rs | rt;
+        rd = rs | rt;       //OR
     else if(op_code == 5)
-        rd = rs & rt;
+        rd = rs & rt;       //AND
+    else if(op_code == 6)
+        rd = rs_low + const; 
     else if(op_code == 8)
-        rd = rs[15:0] * rt[15:0];
+    begin
+        rd = rs[15:0] * rt[15:0];   //Multiplication
+        hi = rd[31:16];
+        lo = rd[15:0];
+    end
+    else if(op_code == 9)
+        rd = hi;               //mfhi
+    else if(op_code == 10)
+        rd = lo;               //mflo
     else
         rd = 0000;
 
