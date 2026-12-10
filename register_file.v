@@ -9,11 +9,10 @@ initial begin
     REGISTER_FILE[1] = 00000;
     REGISTER_FILE[2] = 00000;
     REGISTER_FILE[3] = 00000;
-    REGISTER_FILE[4] = 00000;
+    REGISTER_FILE[4] = 00000;       //Status Register
     REGISTER_FILE[5] = 00000;
     REGISTER_FILE[6] = 00000;
     REGISTER_FILE[7] = 00000;
-
 
 end
 endmodule
